@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Date Converter</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 400px; margin: 40px auto; }
+  label { font-weight: bold; display: block; margin-top: 20px; }
+  input { width: 100%; padding: 10px; margin-top: 6px; }
+  button { margin-top: 15px; padding: 10px; width: 100%; font-size: 16px; }
+</style>
+</head>
+<body>
+
+<h2>Date ↔ Epoch 1967 Calculator</h2>
+<small>(Epoch = 12/31/1967)</small>
+
+<label>Convert date to number</label>
+<input type="date" id="dateInput">
+<button onclick="convertToNumber()">Convert to Day Count</button>
+<div id="numberResult"></div>
+
+<label style="margin-top:30px;">Convert number to date</label>
+<input type="number" id="numberInput" placeholder="e.g. 21115">
+<button onclick="convertToDate()">Convert to Date</button>
+<div id="dateResult"></div>
+
+<script>
+  const epoch = new Date("1967-12-31");
+
+  function convertToNumber() {
+    const date = new Date(document.getElementById("dateInput").value);
+    if (isNaN(date)) return;
+    const diffTime = date.getTime() - epoch.getTime();
+    const dayCount = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+    document.getElementById("numberResult").innerText = "Day count: " + dayCount;
+  }
+
+  function convertToDate() {
+    const num = parseInt(document.getElementById("numberInput").value);
+    if (isNaN(num)) return;
+    const resultDate = new Date(epoch.getTime() + num * 86400000);
+    const formatted = resultDate.toISOString().substring(0, 10);
+    document.getElementById("dateResult").innerText = "Date: " + formatted;
+  }
+</script>
+
+</body>
+</html>
